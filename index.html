@@ -44,7 +44,7 @@
 }
 </script>
 
-<!-- Structured Data: ItemList of all 13 scripts -->
+<!-- Structured Data: ItemList -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,7 +69,7 @@
 }
 </script>
 
-<!-- Structured Data: FAQ (helps search snippets) -->
+<!-- Structured Data: FAQ -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -114,7 +114,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -126,6 +126,8 @@
   --text: #efefef;
   --muted: #777;
   --faint: #1e1e1e;
+  --grad-hot: linear-gradient(135deg, #ff4d2e 0%, #ff8a00 50%, #ff2e63 100%);
+  --grad-cool: linear-gradient(135deg, #38bdf8 0%, #a78bfa 50%, #e8301a 100%);
 }
 
 html { scroll-behavior: smooth; }
@@ -145,6 +147,77 @@ body::after {
   pointer-events: none; z-index: 9999;
 }
 
+/* ============ COOL CUSTOM CURSOR ============ */
+@media (hover: hover) and (pointer: fine) {
+  html, body, a, button, input, textarea, select, .script-card, .game-chip {
+    cursor: none !important;
+  }
+
+  .cursor-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 8px; height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 22px rgba(232,48,26,0.9);
+    transition: width 0.18s ease, height 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+    will-change: transform;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 34px; height: 34px;
+    border: 1.5px solid rgba(232,48,26,0.85);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 14px rgba(232,48,26,0.35), inset 0 0 10px rgba(232,48,26,0.12);
+    transition: width 0.22s cubic-bezier(0.16,1,0.3,1),
+                height 0.22s cubic-bezier(0.16,1,0.3,1),
+                border-color 0.22s ease,
+                background 0.22s ease,
+                opacity 0.22s ease;
+    will-change: transform;
+  }
+
+  .cursor-ring.hover {
+    width: 54px; height: 54px;
+    border-color: rgba(232,48,26,1);
+    background: rgba(232,48,26,0.08);
+    box-shadow: 0 0 24px rgba(232,48,26,0.55), inset 0 0 16px rgba(232,48,26,0.16);
+  }
+
+  .cursor-dot.hover {
+    width: 5px; height: 5px;
+    background: var(--red);
+  }
+
+  .cursor-ring.click {
+    width: 24px; height: 24px;
+    border-color: #fff;
+    background: rgba(232,48,26,0.25);
+  }
+
+  .cursor-dot.click {
+    width: 12px; height: 12px;
+    background: var(--red);
+  }
+
+  .cursor-ring.hidden, .cursor-dot.hidden {
+    opacity: 0;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot, .cursor-ring { display: none !important; }
+}
+/* ============ /END COOL CUSTOM CURSOR ============ */
+
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 500;
   display: flex; align-items: center; justify-content: space-between;
@@ -158,18 +231,19 @@ nav {
 
 .nav-icon {
   width: 30px; height: 30px;
-  background: var(--red);
+  background: var(--grad-hot);
   border-radius: 7px;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', 'Syne', sans-serif;
   font-size: 16px; font-weight: 800;
   color: #fff;
+  box-shadow: 0 0 16px rgba(232,48,26,0.55);
 }
 
 .nav-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', 'Syne', sans-serif;
   font-size: 14px; font-weight: 700;
-  letter-spacing: 0.04em; text-transform: uppercase;
+  letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--text);
 }
 
@@ -205,22 +279,51 @@ main { position: relative; z-index: 1; padding-top: 58px; }
   content: '';
   position: absolute; top: 40%; left: 50%;
   transform: translate(-50%,-50%);
-  width: 700px; height: 500px;
-  background: radial-gradient(ellipse, rgba(232,48,26,0.07) 0%, transparent 68%);
+  width: 760px; height: 520px;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(232,48,26,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 60%, rgba(167,139,250,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(56,189,248,0.06) 0%, transparent 60%);
   pointer-events: none;
+  animation: heroGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+  0% { opacity: 0.75; transform: translate(-50%,-50%) scale(1); }
+  100% { opacity: 1; transform: translate(-50%,-50%) scale(1.08); }
 }
 
 .hero-title {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(36px, 6vw, 72px);
-  font-weight: 800;
+  font-family: 'Space Grotesk', 'Syne', sans-serif;
+  font-size: clamp(40px, 6.8vw, 82px);
+  font-weight: 700;
   line-height: 0.95;
-  letter-spacing: -0.02em;
-  color: #fff;
+  letter-spacing: -0.03em;
   margin-bottom: 22px;
+  background: linear-gradient(110deg, #ffffff 0%, #ffd7cf 25%, #ff4d2e 50%, #ff8a00 68%, #ffffff 100%);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: titleFlow 7s linear infinite;
+  filter: drop-shadow(0 4px 24px rgba(232,48,26,0.28));
 }
 
-.hero-title .red { color: var(--red); }
+@keyframes titleFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 240% center; }
+}
+
+.hero-title .red {
+  background: linear-gradient(135deg, #ff5f3a 0%, #ffb347 50%, #ff2e63 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: titleFlow 5s linear infinite;
+}
 
 .hero-sub {
   font-size: 14px; font-weight: 300;
@@ -241,12 +344,18 @@ main { position: relative; z-index: 1; padding-top: 58px; }
   border-radius: 999px;
   font-size: 12px; font-weight: 500;
   color: #ccc;
+  transition: all 0.18s ease;
+}
+
+.badge:hover {
+  border-color: rgba(232,48,26,0.5);
+  transform: translateY(-1px);
 }
 
 .badge-dot { width: 6px; height: 6px; border-radius: 50%; }
-.badge:nth-child(1) .badge-dot { background: var(--red); }
-.badge:nth-child(2) .badge-dot { background: #f59e0b; }
-.badge:nth-child(3) .badge-dot { background: #a78bfa; }
+.badge:nth-child(1) .badge-dot { background: var(--red); box-shadow: 0 0 8px rgba(232,48,26,0.9); }
+.badge:nth-child(2) .badge-dot { background: #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.9); }
+.badge:nth-child(3) .badge-dot { background: #a78bfa; box-shadow: 0 0 8px rgba(167,139,250,0.9); }
 
 /* ============ GAMES SUPPORTED SECTION ============ */
 .games-section {
@@ -273,7 +382,8 @@ main { position: relative; z-index: 1; padding-top: 58px; }
   font-family: 'DM Mono', monospace;
   font-size: 10px; font-weight: 500;
   letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--muted);
+  color: var(--red);
+  text-shadow: 0 0 18px rgba(232,48,26,0.45);
 }
 
 .games-grid {
@@ -356,7 +466,7 @@ main { position: relative; z-index: 1; padding-top: 58px; }
   letter-spacing: 0.05em;
 }
 
-.game-count .num { color: var(--red); font-weight: 600; }
+.game-count .num { color: var(--red); font-weight: 600; text-shadow: 0 0 14px rgba(232,48,26,0.5); }
 /* ============ /END GAMES ============ */
 
 /* ============ TOP EXECUTOR + TUTORIAL BAR ============ */
@@ -447,7 +557,8 @@ main { position: relative; z-index: 1; padding-top: 58px; }
   font-family: 'DM Mono', monospace;
   font-size: 10px; font-weight: 500;
   letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--muted);
+  color: #ffb347;
+  text-shadow: 0 0 18px rgba(255,138,0,0.5);
 }
 
 .cards-grid {
@@ -463,14 +574,29 @@ main { position: relative; z-index: 1; padding-top: 58px; }
   padding: 16px;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.script-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--grad-hot);
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
 .script-card:hover {
   background: #181818;
-  border-color: #333;
+  border-color: #3a3a3a;
   transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.55), 0 0 24px rgba(232,48,26,0.08);
 }
+
+.script-card:hover::before { opacity: 1; }
 
 .card-top {
   display: flex;
@@ -486,17 +612,28 @@ main { position: relative; z-index: 1; padding-top: 58px; }
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6a6a6a;
+  color: #ff8a5c;
   margin-bottom: 5px;
+  text-shadow: 0 0 12px rgba(255,77,46,0.35);
 }
 
 .card-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', 'Syne', sans-serif;
   font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.2;
-  color: #fff;
+  background: linear-gradient(115deg, #ffffff 0%, #ffd7cf 35%, #ff7a59 70%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transition: filter 0.2s ease;
+}
+
+.script-card:hover .card-title {
+  filter: drop-shadow(0 0 10px rgba(232,48,26,0.45));
 }
 
 .card-desc {
@@ -552,8 +689,9 @@ main { position: relative; z-index: 1; padding-top: 58px; }
 
 .btn-copy-full:hover {
   background: #222;
-  border-color: #3a3a3a;
+  border-color: rgba(232,48,26,0.55);
   color: #fff;
+  box-shadow: 0 0 18px rgba(232,48,26,0.18);
 }
 
 .btn-copy-full:active { transform: scale(0.985); }
@@ -611,7 +749,15 @@ main { position: relative; z-index: 1; padding-top: 58px; }
   margin-bottom:18px;
 }
 
-.modal-ttl { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:#fff; }
+.modal-ttl {
+  font-family:'Space Grotesk','Syne',sans-serif;
+  font-size:18px; font-weight:700;
+  background: linear-gradient(115deg, #ffffff 0%, #ffd7cf 40%, #ff7a59 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
 
 .modal-x {
   width:30px; height:30px; border-radius:7px;
@@ -712,9 +858,9 @@ footer {
 }
 
 .footer-l {
-  font-family:'Syne',sans-serif;
+  font-family:'Space Grotesk','Syne',sans-serif;
   font-size:11px; font-weight:700;
-  letter-spacing:0.06em; text-transform:uppercase; color:#333;
+  letter-spacing:0.06em; text-transform:uppercase; color:#444;
 }
 
 .footer-r { font-size:11px; color:#2e2e2e; }
@@ -756,6 +902,10 @@ footer {
 </style>
 </head>
 <body>
+
+<!-- Custom Cursor Elements -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
 
 <nav>
   <a class="nav-left" href="#">
@@ -921,6 +1071,72 @@ footer {
 </footer>
 
 <script>
+/* ============ COOL CUSTOM CURSOR JS ============ */
+(function () {
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!fine || !dot || !ring) return;
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let ringX = mouseX;
+  let ringY = mouseY;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+    dot.classList.remove('hidden');
+    ring.classList.remove('hidden');
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.18;
+    ringY += (mouseY - ringY) * 0.18;
+    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  const hoverTargets = 'a, button, input, textarea, select, .script-card, .game-chip, .exec-btn, .tutorial-link, .btn-copy-full, .btn-details, .modal-x';
+
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.closest(hoverTargets)) {
+      ring.classList.add('hover');
+      dot.classList.add('hover');
+    }
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    if (e.target.closest(hoverTargets)) {
+      ring.classList.remove('hover');
+      dot.classList.remove('hover');
+    }
+  });
+
+  document.addEventListener('mousedown', () => {
+    ring.classList.add('click');
+    dot.classList.add('click');
+  });
+
+  document.addEventListener('mouseup', () => {
+    ring.classList.remove('click');
+    dot.classList.remove('click');
+  });
+
+  document.addEventListener('mouseleave', () => {
+    dot.classList.add('hidden');
+    ring.classList.add('hidden');
+  });
+
+  document.addEventListener('mouseenter', () => {
+    dot.classList.remove('hidden');
+    ring.classList.remove('hidden');
+  });
+})();
+/* ============ /END COOL CUSTOM CURSOR JS ============ */
+
 const SCRIPT_CODE = `loadstring(game:HttpGet("https://raw.githubusercontent.com/jazzedd/JazradScript/refs/heads/main/Script"))()`;
 
 const SCRIPTS = [
