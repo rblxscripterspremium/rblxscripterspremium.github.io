@@ -1,0 +1,16 @@
+{
+  "name": "Jazrad Hub — Adopt Me Scripts",
+  "short_name": "Jazrad Hub",
+  "description": "Free working Adopt Me scripts 2026 — keyless, undetected.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0c0c",
+  "theme_color": "#e8301a",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
