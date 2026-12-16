@@ -334,9 +334,17 @@ footer {
 .footer-l { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #444; }
 .footer-r { font-size: 11px; color: #2e2e2e; }
 
-.seo-block { max-width: 720px; margin: 0 auto; padding: 40px 24px 20px; font-size: 11px; line-height: 1.7; color: #2a2a2a; text-align: center; }
-.seo-block h2 { font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #333; margin-bottom: 10px; }
-.seo-block p { margin-bottom: 8px; }
+.seo-block { max-width: 720px; margin: 0 auto; padding: 48px 24px 24px; font-size: 14px; line-height: 1.75; color: #9a9a9a; text-align: left; }
+.seo-block h1 { font-family: 'Syne', sans-serif; font-size: 30px; color: #f1f1f1; margin-bottom: 14px; line-height: 1.2; }
+.seo-block h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: #e6e6e6; margin: 28px 0 10px; }
+.seo-block h3 { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #cfcfcf; margin: 18px 0 6px; }
+.seo-block p { margin-bottom: 10px; }
+.seo-block ul, .seo-block ol { margin: 0 0 12px 22px; }
+.seo-block li { margin-bottom: 6px; }
+.seo-block a { color: #ff7a5c; }
+.seo-block strong { color: #d6d6d6; }
+.seo-block .lead { font-size: 16px; color: #b5b5b5; }
+.seo-block .back { margin-top: 28px; }
 
 @media(max-width:860px){ .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media(max-width:480px){
