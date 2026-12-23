@@ -21,7 +21,7 @@
     }
     animateRing();
 
-    const hoverTargets = 'a, button, input, textarea, select, .script-card, .game-chip, .exec-btn, .tutorial-link, .btn-copy-full, .btn-details, .modal-x';
+    const hoverTargets = 'a, button, input, textarea, select, .script-card, .game-chip, .exec-btn, .tutorial-link, .btn-copy-full, .btn-details, .modal-x, .game-tab';
     document.addEventListener('mouseover', (e) => { if (e.target.closest(hoverTargets)) { ring.classList.add('hover'); dot.classList.add('hover'); } });
     document.addEventListener('mouseout', (e) => { if (e.target.closest(hoverTargets)) { ring.classList.remove('hover'); dot.classList.remove('hover'); } });
     document.addEventListener('mousedown', () => { ring.classList.add('click'); dot.classList.add('click'); });
@@ -32,13 +32,32 @@
 })();
 
 let activeScript = null;
+let currentGame = 'adoptme';
+
+function getFilteredScripts() {
+  const all = window.SCRIPTS || [];
+  if (!Array.isArray(all)) {
+    return all[currentGame] || [];
+  }
+  return all.filter(s => (s.game || 'adoptme') === currentGame);
+}
+
+function getActiveCode(script) {
+  // Supports per-game code or per-script code
+  if (window.SCRIPT_CODE && typeof window.SCRIPT_CODE === 'object' && !Array.isArray(window.SCRIPT_CODE)) {
+    return window.SCRIPT_CODE[currentGame] || '';
+  }
+  if (script && script.code) return script.code;
+  return window.SCRIPT_CODE || '';
+}
 
 function renderCards() {
   const grid = document.getElementById('cardsGrid');
   if (!grid) return;
   grid.innerHTML = '';
-  window.SCRIPTS.forEach(s => {
-    const tagsHtml = s.tags.map(t => `<span class="stag ${t[0]}">${t[1]}</span>`).join('');
+
+  getFilteredScripts().forEach(s => {
+    const tagsHtml = (s.tags || []).map(t => `<span class="stag ${t[0]}">${t[1]}</span>`).join('');
     const card = document.createElement('div');
     card.className = 'script-card';
     card.innerHTML = `
@@ -65,8 +84,16 @@ function renderCards() {
   });
 }
 
-function copyById() { copyText(window.SCRIPT_CODE); }
-function copyModalScript() { copyText(window.SCRIPT_CODE); }
+function copyById() {
+  const code = getActiveCode(activeScript);
+  copyText(code);
+}
+
+function copyModalScript() {
+  const code = getActiveCode(activeScript);
+  copyText(code);
+}
+
 function copyText(text) {
   navigator.clipboard.writeText(text).then(showToast).catch(() => {
     const t = document.createElement('textarea');
@@ -77,12 +104,12 @@ function copyText(text) {
 }
 
 function openDetails(id) {
-  const s = window.SCRIPTS.find(x => x.id === id);
+  const s = getFilteredScripts().find(x => x.id === id);
   if (!s) return;
   activeScript = s;
   document.getElementById('modalTitle').textContent = s.title;
   document.getElementById('modalDesc').textContent = s.fullDesc;
-  document.getElementById('modalCodeBody').textContent = window.SCRIPT_CODE;
+  document.getElementById('modalCodeBody').textContent = getActiveCode(s);
   document.getElementById('overlay').classList.add('on');
   document.body.style.overflow = 'hidden';
 }
@@ -101,5 +128,15 @@ function closeModal() {
 
 function closeOut(e) { if (e.target === document.getElementById('overlay')) closeModal(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Wire up Adopt Me / Murder Mystery 2 tabs
+document.querySelectorAll('.game-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.game-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentGame = tab.dataset.game;
+    renderCards();
+  });
+});
 
 renderCards();
