@@ -34,6 +34,8 @@
 let activeScript = null;
 let currentGame = 'adoptme';
 
+const MM2_CODE = 'loadstring(game:HttpGet("https://cdn.sourceb.in/bins/T55Tft8ywI/0"))()';
+
 function getFilteredScripts() {
   const all = window.SCRIPTS || [];
 
@@ -44,7 +46,7 @@ function getFilteredScripts() {
 
     if (existingMM2.length > 0) return existingMM2;
 
-    // Fallback MM2 cards so the tab isn't empty
+    // MM2 cards
     return [
       {
         id: 101,
@@ -82,6 +84,10 @@ function getFilteredScripts() {
 }
 
 function getActiveCode(script) {
+  if (currentGame === 'mm2') {
+    return MM2_CODE;
+  }
+
   if (window.SCRIPT_CODE && typeof window.SCRIPT_CODE === 'object' && !Array.isArray(window.SCRIPT_CODE)) {
     return window.SCRIPT_CODE[currentGame] || '';
   }
