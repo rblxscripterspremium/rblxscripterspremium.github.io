@@ -362,3 +362,55 @@ footer {
   footer{padding:14px 16px;flex-direction:column;gap:6px;text-align:center;}
   .games-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Game Switcher Tabs */
+.game-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  flex-wrap: wrap;
+}
+
+.game-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.game-tab .tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #555;
+  transition: all 0.18s ease;
+}
+
+.game-tab:hover {
+  background: #181818;
+  border-color: #333;
+  color: #ddd;
+  transform: translateY(-1px);
+}
+
+.game-tab.active {
+  background: rgba(232, 48, 26, 0.12);
+  border-color: rgba(232, 48, 26, 0.55);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(232, 48, 26, 0.18);
+}
+
+.game-tab.active .tab-dot {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+}
