@@ -56,32 +56,52 @@ function renderCards() {
   if (!grid) return;
   grid.innerHTML = '';
 
-  getFilteredScripts().forEach(s => {
-    const tagsHtml = (s.tags || []).map(t => `<span class="stag ${t[0]}">${t[1]}</span>`).join('');
-    const card = document.createElement('div');
-    card.className = 'script-card';
-    card.innerHTML = `
-      <div class="card-top">
-        <div>
-          <div class="card-eyebrow">${s.num} &nbsp; ${s.category}</div>
-          <div class="card-title">${s.title}</div>
-        </div>
-      </div>
-      <div class="card-desc">${s.desc}</div>
-      <div class="script-tags">${tagsHtml}</div>
-      <div class="card-actions">
-        <button class="btn-copy-full" onclick="copyById(${s.id})">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copy script
-        </button>
-        <button class="btn-details" onclick="openDetails(${s.id})">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          Details
-        </button>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
+ function getFilteredScripts() {
+  const all = window.SCRIPTS || [];
+
+  if (currentGame === 'mm2') {
+    // Returns MM2 cards if they exist in scripts-data.js
+    const existingMM2 = Array.isArray(all)
+      ? all.filter(s => s.game === 'mm2')
+      : (all.mm2 || []);
+
+    if (existingMM2.length > 0) return existingMM2;
+
+    // Fallback MM2 cards so the section isn't empty
+    return [
+      {
+        id: 101,
+        num: '01',
+        category: 'AUTO FARM',
+        title: 'Jazrad MM2 Auto Farm',
+        desc: 'Automatically farm coins and complete matches in Murder Mystery 2 with smart round logic.',
+        fullDesc: 'Automatically farms coins and completes matches in Murder Mystery 2.',
+        tags: [['pre', 'PREMIUM'], ['op', 'OP']]
+      },
+      {
+        id: 102,
+        num: '02',
+        category: 'VISUAL',
+        title: 'ESP & Role Reveal',
+        desc: 'Visual indicators for roles, item drops and player positions for testing and screenshots.',
+        fullDesc: 'Visual ESP and role reveal for Murder Mystery 2.',
+        tags: [['af', 'VISUAL']]
+      },
+      {
+        id: 103,
+        num: '03',
+        category: 'ITEM TOOLS',
+        title: 'All Knives & Guns Spawner',
+        desc: 'Preview and spawn any classic or godly knife/gun visually on your client.',
+        fullDesc: 'Preview and spawn knives/guns visually in Murder Mystery 2.',
+        tags: [['af', 'FAST'], ['op', 'RICH SERVERS']]
+      }
+    ];
+  }
+
+  // Default: Adopt Me tab
+  if (!Array.isArray(all)) return all.adoptme || [];
+  return all.filter(s => (s.game || 'adoptme') === 'adoptme');
 }
 
 function copyById() {
